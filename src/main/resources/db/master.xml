@@ -14,4 +14,6 @@
     <include file="changelog/004-create-cities-table.xml" relativeToChangelogFile="true"/>
 
     <include file="changelog/005-create-regions-table.xml" relativeToChangelogFile="true"/>
+
+    <include file="changelog/006-add-i18n-and-mobile-regions.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

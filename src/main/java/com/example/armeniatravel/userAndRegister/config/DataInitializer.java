@@ -43,14 +43,7 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedRegions() {
-        if (regionRepository.count() == 0) {
-            List<Region> regions = List.of(
-                    new Region(null, "Aragatsotn", "Ashtarak", "Mountain landscapes and ancient monasteries in the central highlands.", "/images/aragatsotn.jpg", 40.89, 44.38),
-                    new Region(null, "Kotayk", "Hrazdan", "Beautiful lakes, villages, and easy access to the Armenian capital.", "/images/kotayk.jpg", 40.55, 44.65),
-                    new Region(null, "Syunik", "Kapan", "Amazing mountain roads, historical sites, and deep valleys.", "/images/syunik.jpg", 39.34, 46.31)
-            );
-            regionRepository.saveAll(regions);
-        }
+        // Regions are managed by Liquibase in 006-add-i18n-and-mobile-regions.xml.
     }
 
     private void seedCities() {

@@ -32,7 +32,9 @@ public class RegionServiceImpl implements RegionService {
         if (trimmedQuery.isEmpty()) {
             return regionRepository.findAll();
         }
-        return regionRepository.findByNameContainingIgnoreCaseOrBiggestCityContainingIgnoreCase(trimmedQuery, trimmedQuery);
+        return regionRepository.findByNameContainingIgnoreCaseOrNameEnContainingIgnoreCaseOrNameRuContainingIgnoreCaseOrBiggestCityContainingIgnoreCaseOrBiggestCityEnContainingIgnoreCaseOrBiggestCityRuContainingIgnoreCase(
+                trimmedQuery, trimmedQuery, trimmedQuery, trimmedQuery, trimmedQuery, trimmedQuery
+        );
     }
 
     @Override
@@ -52,8 +54,14 @@ public class RegionServiceImpl implements RegionService {
         validateRegion(region);
 
         existingRegion.setName(region.getName() == null ? existingRegion.getName() : region.getName().trim());
+        existingRegion.setNameEn(region.getNameEn() == null ? existingRegion.getNameEn() : region.getNameEn().trim());
+        existingRegion.setNameRu(region.getNameRu() == null ? existingRegion.getNameRu() : region.getNameRu().trim());
         existingRegion.setBiggestCity(region.getBiggestCity() == null ? existingRegion.getBiggestCity() : region.getBiggestCity().trim());
+        existingRegion.setBiggestCityEn(region.getBiggestCityEn() == null ? existingRegion.getBiggestCityEn() : region.getBiggestCityEn().trim());
+        existingRegion.setBiggestCityRu(region.getBiggestCityRu() == null ? existingRegion.getBiggestCityRu() : region.getBiggestCityRu().trim());
         existingRegion.setDescription(region.getDescription() == null ? existingRegion.getDescription() : region.getDescription().trim());
+        existingRegion.setDescriptionEn(region.getDescriptionEn() == null ? existingRegion.getDescriptionEn() : region.getDescriptionEn().trim());
+        existingRegion.setDescriptionRu(region.getDescriptionRu() == null ? existingRegion.getDescriptionRu() : region.getDescriptionRu().trim());
         existingRegion.setImagePath(region.getImagePath() == null ? existingRegion.getImagePath() : region.getImagePath().trim());
         existingRegion.setLatitude(region.getLatitude() == null ? existingRegion.getLatitude() : region.getLatitude());
         existingRegion.setLongitude(region.getLongitude() == null ? existingRegion.getLongitude() : region.getLongitude());

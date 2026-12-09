@@ -27,6 +27,10 @@ spring:
     enabled: true
     change-log: classpath:db/master.xml
 
+  messages:
+    basename: messages
+    encoding: UTF-8
+
 app:
   jwt:
     secret: "ArmeniaTravelJWTSecretKey2026!StrongEnoughForHS256"

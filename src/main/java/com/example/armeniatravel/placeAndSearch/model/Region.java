@@ -33,15 +33,33 @@ public class Region {
     @ToString.Include
     private String name;
 
+    @Column(name = "name_en")
+    private String nameEn;
+
+    @Column(name = "name_ru")
+    private String nameRu;
+
     @NotBlank(message = "Biggest city is required")
     @Column(name = "biggest_city")
     @EqualsAndHashCode.Include
     @ToString.Include
     private String biggestCity;
 
+    @Column(name = "biggest_city_en")
+    private String biggestCityEn;
+
+    @Column(name = "biggest_city_ru")
+    private String biggestCityRu;
+
     @Size(max = 2000, message = "Description must not exceed 2000 characters")
     @Column(columnDefinition = "TEXT")
     private String description;
+
+    @Column(name = "description_en", columnDefinition = "TEXT")
+    private String descriptionEn;
+
+    @Column(name = "description_ru", columnDefinition = "TEXT")
+    private String descriptionRu;
 
     @Column(name = "image_path")
     private String imagePath;
