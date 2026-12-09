@@ -47,6 +47,24 @@ public class City {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "name_en")
+    private String nameEn;
+
+    @Column(name = "name_ru")
+    private String nameRu;
+
+    @Column(name = "region_en")
+    private String regionEn;
+
+    @Column(name = "region_ru")
+    private String regionRu;
+
+    @Column(name = "description_en", columnDefinition = "TEXT")
+    private String descriptionEn;
+
+    @Column(name = "description_ru", columnDefinition = "TEXT")
+    private String descriptionRu;
+
     @Column(name = "image_path")
     private String imagePath;
 
@@ -55,6 +73,18 @@ public class City {
 
     @NotNull(message = "Longitude is required")
     private Double longitude;
+
+    public City(Long id, String name, String region, String description, String imagePath,
+                Double latitude, Double longitude, List<Place> places) {
+        this.id = id;
+        this.name = name;
+        this.region = region;
+        this.description = description;
+        this.imagePath = imagePath;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.places = places == null ? new ArrayList<>() : places;
+    }
 
     @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonManagedReference

@@ -17,6 +17,10 @@
             <column name="location" type="VARCHAR(255)"/>
             <column name="image_url" type="VARCHAR(512)"/>
             <column name="rating" type="DOUBLE"/>
+            <column name="latitude" type="DOUBLE"/>
+            <column name="longitude" type="DOUBLE"/>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="city_name" type="VARCHAR(255)"/>
         </createTable>
     </changeSet>
 

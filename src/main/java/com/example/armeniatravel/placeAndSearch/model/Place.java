@@ -46,6 +46,24 @@ public class Place {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "name_en")
+    private String nameEn;
+
+    @Column(name = "name_ru")
+    private String nameRu;
+
+    @Column(name = "type_en")
+    private String typeEn;
+
+    @Column(name = "type_ru")
+    private String typeRu;
+
+    @Column(name = "description_en", columnDefinition = "TEXT")
+    private String descriptionEn;
+
+    @Column(name = "description_ru", columnDefinition = "TEXT")
+    private String descriptionRu;
+
     @Column(name = "image_url")
     private String imageUrl;
 
