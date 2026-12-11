@@ -1,5 +1,6 @@
 package com.example.armeniatravel.placeAndSearch.model;
 
+import com.example.armeniatravel.placeAndSearch.util.LocalizedText;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -86,8 +87,20 @@ public class City {
         this.places = places == null ? new ArrayList<>() : places;
     }
 
-    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "cityEntity", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonManagedReference
     @ToString.Exclude
     private List<Place> places = new ArrayList<>();
+
+    public String getName() {
+        return LocalizedText.resolve(name, nameEn, nameRu);
+    }
+
+    public String getRegion() {
+        return LocalizedText.resolve(region, regionEn, regionRu);
+    }
+
+    public String getDescription() {
+        return LocalizedText.resolve(description, descriptionEn, descriptionRu);
+    }
 }

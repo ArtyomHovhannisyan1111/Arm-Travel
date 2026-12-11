@@ -1,6 +1,7 @@
 package com.example.armeniatravel.placeAndSearch.controller;
 
 import com.example.armeniatravel.placeAndSearch.dto.CityRequestDto;
+import com.example.armeniatravel.placeAndSearch.dto.CityResponseDto;
 import com.example.armeniatravel.placeAndSearch.model.City;
 import com.example.armeniatravel.placeAndSearch.service.CityService;
 import jakarta.validation.Valid;
@@ -20,18 +21,23 @@ public class CityController {
     private final CityService cityService;
 
     @GetMapping("/cities")
-    public ResponseEntity<List<City>> getAllCities() {
-        return ResponseEntity.ok(cityService.getAllCities());
+    public ResponseEntity<List<CityResponseDto>> getAllCities() {
+        return ResponseEntity.ok(cityService.getAllCities().stream().map(CityResponseDto::from).toList());
+    }
+
+    @GetMapping("/cities/summary")
+    public ResponseEntity<List<CityResponseDto>> getCitySummaries() {
+        return ResponseEntity.ok(cityService.getAllCities().stream().map(CityResponseDto::from).toList());
     }
 
     @GetMapping("/cities/search")
-    public ResponseEntity<List<City>> searchCities(@RequestParam(required = false) String query) {
-        return ResponseEntity.ok(cityService.searchCities(query));
+    public ResponseEntity<List<CityResponseDto>> searchCities(@RequestParam(required = false) String query) {
+        return ResponseEntity.ok(cityService.searchCities(query).stream().map(CityResponseDto::from).toList());
     }
 
     @GetMapping("/cities/{id}")
-    public ResponseEntity<City> getCityById(@PathVariable @Positive(message = "City id must be positive") Long id) {
-        return ResponseEntity.ok(cityService.getCityById(id));
+    public ResponseEntity<CityResponseDto> getCityById(@PathVariable @Positive(message = "City id must be positive") Long id) {
+        return ResponseEntity.ok(CityResponseDto.from(cityService.getCityById(id)));
     }
 
     @PostMapping("/cities")

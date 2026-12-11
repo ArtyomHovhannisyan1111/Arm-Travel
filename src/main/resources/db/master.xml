@@ -18,4 +18,10 @@
     <include file="changelog/006-add-i18n-and-mobile-regions.xml" relativeToChangelogFile="true"/>
 
     <include file="changelog/007-add-i18n-and-dart-seed-data.xml" relativeToChangelogFile="true"/>
+
+    <include file="changelog/008-repair-seed-translations.xml" relativeToChangelogFile="true"/>
+
+    <include file="changelog/009-complete-catalog-translations.xml" relativeToChangelogFile="true"/>
+
+    <include file="changelog/010-create-user-data-table.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

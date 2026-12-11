@@ -1,5 +1,6 @@
 package com.example.armeniatravel.placeAndSearch.model;
 
+import com.example.armeniatravel.placeAndSearch.util.LocalizedText;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
@@ -82,6 +83,12 @@ public class Place {
     @Column(name = "city_name")
     private String city;
 
+    @Column(name = "city_name_en")
+    private String cityEn;
+
+    @Column(name = "city_name_ru")
+    private String cityRu;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "city_id")
     @JsonBackReference
@@ -90,4 +97,30 @@ public class Place {
 
     @Column(name = "location")
     private String location;
+
+    @Column(name = "location_en")
+    private String locationEn;
+
+    @Column(name = "location_ru")
+    private String locationRu;
+
+    public String getName() {
+        return LocalizedText.resolve(name, nameEn, nameRu);
+    }
+
+    public String getType() {
+        return LocalizedText.resolve(type, typeEn, typeRu);
+    }
+
+    public String getDescription() {
+        return LocalizedText.resolve(description, descriptionEn, descriptionRu);
+    }
+
+    public String getCity() {
+        return LocalizedText.resolve(city, cityEn, cityRu);
+    }
+
+    public String getLocation() {
+        return LocalizedText.resolve(location, locationEn, locationRu);
+    }
 }

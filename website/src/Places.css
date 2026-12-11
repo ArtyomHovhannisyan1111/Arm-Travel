@@ -1,0 +1,216 @@
+
+.places-page {
+  min-height: 100vh;
+  color: #193f36;
+  background: #fff;
+}
+
+.places-brand,
+.places-header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.places-hero {
+  min-height: 230px;
+  padding: 45px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(#0005, #0005),
+    var(--places-hero-image, url("/images/hero.jpg")) center / cover;
+}
+
+.places-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.places-hero p {
+  margin: 0 0 22px;
+}
+
+.places-hero form {
+  width: min(100%, 460px);
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: white;
+  border-radius: 30px;
+}
+
+.places-hero input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  background: transparent;
+  color: #193f36;
+}
+
+.places-hero form button {
+  border: none;
+  border-radius: 24px;
+  padding: 10px 20px;
+  background: #f3a16f;
+  color: #193f36;
+  cursor: pointer;
+}
+
+.places-content {
+  width: min(100% - 40px, 1200px);
+  margin: 28px auto 45px;
+}
+
+.places-categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.places-categories button {
+  padding: 10px 22px;
+  border: 1px solid #dce7e1;
+  border-radius: 24px;
+  background: white;
+  color: #193f36;
+  cursor: pointer;
+}
+
+.places-categories button.selected,
+.places-categories button:hover {
+  background: #193f36;
+  color: white;
+}
+
+.places-regions {
+  margin: 0 0 32px;
+}
+
+.places-regions h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.places-region-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.places-region-list button {
+  border: 1px solid #dce7e1;
+  border-radius: 20px;
+  padding: 8px 14px;
+  background: white;
+  color: #193f36;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.places-region-list button.selected,
+.places-region-list button:hover {
+  background: #193f36;
+  color: white;
+}
+
+.places-content h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.places-count {
+  margin: 0 0 18px;
+  color: #75847e;
+  font-size: 14px;
+}
+
+.places-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.places-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 12px #193f3612;
+}
+
+.places-card img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+
+.places-card-info {
+  padding: 12px;
+}
+
+.places-card-info > span:first-child,
+.places-card-info p {
+  color: #75847e;
+  font-size: 12px;
+}
+
+.places-card-info h3 {
+  margin: 7px 0;
+  font-size: 16px;
+}
+
+.places-card-info p {
+  margin: 0 0 8px;
+}
+
+.places-rating {
+  color: #e6a323;
+  font-size: 13px;
+}
+
+.places-empty {
+  padding: 30px 0;
+  text-align: center;
+}
+
+.places-footer {
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  background: #193f36;
+}
+
+.places-footer p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .places-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .places-cards {
+    gap: 16px 12px;
+  }
+
+  .places-card img {
+    height: 120px;
+  }
+
+  .places-card-info {
+    padding: 9px;
+  }
+}

@@ -1,5 +1,6 @@
 package com.example.armeniatravel.placeAndSearch.model;
 
+import com.example.armeniatravel.placeAndSearch.util.LocalizedText;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -69,4 +70,16 @@ public class Region {
 
     @NotNull(message = "Longitude is required")
     private Double longitude;
+
+    public String getName() {
+        return LocalizedText.resolve(name, nameEn, nameRu);
+    }
+
+    public String getBiggestCity() {
+        return LocalizedText.resolve(biggestCity, biggestCityEn, biggestCityRu);
+    }
+
+    public String getDescription() {
+        return LocalizedText.resolve(description, descriptionEn, descriptionRu);
+    }
 }

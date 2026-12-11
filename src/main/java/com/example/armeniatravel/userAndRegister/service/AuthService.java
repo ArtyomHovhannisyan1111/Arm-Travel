@@ -3,6 +3,7 @@ package com.example.armeniatravel.userAndRegister.service;
 import com.example.armeniatravel.userAndRegister.dto.AuthResponseDto;
 import com.example.armeniatravel.userAndRegister.dto.LoginRequestDto;
 import com.example.armeniatravel.userAndRegister.dto.RegisterRequestDto;
+import com.example.armeniatravel.userAndRegister.dto.UserResponseDto;
 import com.example.armeniatravel.userAndRegister.mapper.UserMapper;
 import com.example.armeniatravel.userAndRegister.model.User;
 import com.example.armeniatravel.userAndRegister.model.enums.Role;
@@ -12,6 +13,8 @@ import com.example.armeniatravel.userAndRegister.util.PasswordUtil;
 import com.example.armeniatravel.userAndRegister.util.ValidationUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -48,5 +51,9 @@ public class AuthService {
 
         String token = jwtUtil.generateToken(user.getUsername());
         return new AuthResponseDto(token, user.getUsername());
+    }
+
+    public Optional<UserResponseDto> getCurrentUser(String username) {
+        return userRepository.findByUsername(username).map(userMapper::toResponseDto);
     }
 }

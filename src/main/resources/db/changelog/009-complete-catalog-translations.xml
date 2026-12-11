@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="010-complete-catalog-translations" author="copilot">
+        <update tableName="regions"><column name="name_ru" value="Арагацотн"/><column name="biggest_city_ru" value="Аштарак"/><column name="description_en" value="A region known for its mountains, medieval monasteries, and historic monuments."/><column name="description_ru" value="Область, известная горами, средневековыми монастырями и историческими памятниками."/><where>id = 1</where></update>
+        <update tableName="regions"><column name="name_ru" value="Арарат"/><column name="biggest_city_ru" value="Арташат"/><column name="description_en" value="A region rich in ancient history and known for Khor Virap and Dvin."/><column name="description_ru" value="Область с богатой древней историей, известная Хор Вирапом и Двином."/><where>id = 2</where></update>
+        <update tableName="regions"><column name="name_ru" value="Армавир"/><column name="biggest_city_ru" value="Вагаршапат"/><column name="description_en" value="A historic region known for Etchmiadzin and Zvartnots."/><column name="description_ru" value="Историческая область, известная Эчмиадзином и Звартноцем."/><where>id = 3</where></update>
+        <update tableName="regions"><column name="name_ru" value="Гегаркуник"/><column name="biggest_city_ru" value="Гавар"/><column name="description_en" value="A region centered around Lake Sevan and the surrounding mountains."/><column name="description_ru" value="Область, центром которой является озеро Севан, окруженное горами."/><where>id = 4</where></update>
+        <update tableName="regions"><column name="name_ru" value="Котайк"/><column name="biggest_city_ru" value="Раздан"/><column name="description_en" value="A region known for Garni, Geghard, and Tsaghkadzor."/><column name="description_ru" value="Область, известная Гарни, Гегардом и Цахкадзором."/><where>id = 5</where></update>
+        <update tableName="regions"><column name="name_ru" value="Лори"/><column name="biggest_city_ru" value="Ванадзор"/><column name="description_en" value="A mountainous region known for its monasteries, forests, and the Debed Gorge."/><column name="description_ru" value="Горная область, известная монастырями, лесами и ущельем Дебед."/><where>id = 6</where></update>
+        <update tableName="regions"><column name="name_ru" value="Ширак"/><column name="biggest_city_ru" value="Гюмри"/><column name="description_en" value="A northern region known for Gyumri, historic architecture, and monasteries."/><column name="description_ru" value="Северная область, известная Гюмри, исторической архитектурой и монастырями."/><where>id = 7</where></update>
+        <update tableName="regions"><column name="name_ru" value="Сюник"/><column name="biggest_city_ru" value="Капан"/><column name="description_en" value="A southern mountainous region known for Tatev and Khndzoresk."/><column name="description_ru" value="Южная горная область, известная Татевом и Хндзореском."/><where>id = 8</where></update>
+        <update tableName="regions"><column name="name_ru" value="Вайоц-Дзор"/><column name="biggest_city_ru" value="Ехегнадзор"/><column name="description_en" value="A mountainous region known for Noravank, Areni, and Jermuk."/><column name="description_ru" value="Горная область, известная Нораванком, Арени и Джермуком."/><where>id = 9</where></update>
+        <update tableName="regions"><column name="name_ru" value="Тавуш"/><column name="biggest_city_ru" value="Иджеван"/><column name="description_en" value="A green region known for its forests, Dilijan, and natural scenery."/><column name="description_ru" value="Зеленая область, известная лесами, Дилижаном и живописной природой."/><where>id = 10</where></update>
+        <update tableName="regions"><column name="name_ru" value="Ереван"/><column name="biggest_city_ru" value="Ереван"/><column name="description_en" value="The capital of Armenia, known for the Cascade, Matenadaran, and Erebuni."/><column name="description_ru" value="Столица Армении, известная Каскадом, Матенадараном и Эребуни."/><where>id = 11</where></update>
+
+        <update tableName="cities"><column name="region_en" value="Yerevan"/><column name="region_ru" value="Ереван"/><where>id = 1</where></update>
+        <update tableName="cities"><column name="region_en" value="Aragatsotn"/><column name="region_ru" value="Арагацотн"/><where>id IN (2, 3, 4)</where></update>
+        <update tableName="cities"><column name="region_en" value="Ararat"/><column name="region_ru" value="Арарат"/><where>id IN (5, 6, 7)</where></update>
+        <update tableName="cities"><column name="region_en" value="Armavir"/><column name="region_ru" value="Армавир"/><where>id IN (8, 9, 10)</where></update>
+        <update tableName="cities"><column name="region_en" value="Gegharkunik"/><column name="region_ru" value="Гегаркуник"/><where>id IN (11, 12, 13, 14)</where></update>
+        <update tableName="cities"><column name="region_en" value="Kotayk"/><column name="region_ru" value="Котайк"/><where>id IN (15, 16, 17, 18)</where></update>
+        <update tableName="cities"><column name="region_en" value="Lori"/><column name="region_ru" value="Лори"/><where>id IN (19, 20, 21, 22)</where></update>
+        <update tableName="cities"><column name="region_en" value="Shirak"/><column name="region_ru" value="Ширак"/><where>id IN (23, 24, 25)</where></update>
+        <update tableName="cities"><column name="region_en" value="Syunik"/><column name="region_ru" value="Сюник"/><where>id IN (26, 27, 28, 29)</where></update>
+        <update tableName="cities"><column name="region_en" value="Vayots Dzor"/><column name="region_ru" value="Вайоц-Дзор"/><where>id IN (30, 31, 32)</where></update>
+        <update tableName="cities"><column name="region_en" value="Tavush"/><column name="region_ru" value="Тавуш"/><where>id IN (33, 34, 35, 36)</where></update>
+
+        <update tableName="cities"><column name="name_ru" value="Ереван"/><column name="description_ru" value="Столица и крупнейший город Армении славится своей историей, музеями, архитектурой и культурными достопримечательностями."/><where>id = 1</where></update>
+        <update tableName="cities"><column name="name_ru" value="Аштарак"/><column name="description_ru" value="Исторический город, известный своими средневековыми церквями и Касахским ущельем."/><where>id = 2</where></update>
+        <update tableName="cities"><column name="name_ru" value="Апаран"/><column name="description_ru" value="Горный город, окруженный природными ландшафтами и историческими памятниками."/><where>id = 3</where></update>
+        <update tableName="cities"><column name="name_ru" value="Талин"/><column name="description_ru" value="Исторический город, известный своей средневековой армянской архитектурой."/><where>id = 4</where></update>
+        <update tableName="cities"><column name="name_ru" value="Арташат"/><column name="description_ru" value="Древний город и важный исторический центр Армении."/><where>id = 5</where></update>
+        <update tableName="cities"><column name="name_ru" value="Масис"/><column name="description_ru" value="Город в Араратской долине, недалеко от Еревана."/><where>id = 6</where></update>
+        <update tableName="cities"><column name="name_ru" value="Веди"/><column name="description_ru" value="Город, окруженный горами и сельскохозяйственными ландшафтами."/><where>id = 7</where></update>
+        <update tableName="cities"><column name="name_ru" value="Вагаршапат"/><column name="description_ru" value="Исторический город и один из важнейших религиозных центров Армении."/><where>id = 8</where></update>
+        <update tableName="cities"><column name="name_ru" value="Армавир"/><column name="description_ru" value="Важный областной город в окрестностях Араратской долины."/><where>id = 9</where></update>
+        <update tableName="cities"><column name="name_ru" value="Метсамор"/><column name="description_ru" value="Город, известный археологическими раскопками древнего Мецамора."/><where>id = 10</where></update>
+        <update tableName="cities"><column name="name_ru" value="Гавар"/><column name="description_ru" value="Административный центр Гегаркуникской области."/><where>id = 11</where></update>
+        <update tableName="cities"><column name="name_ru" value="Севан"/><column name="description_ru" value="Город недалеко от озера Севан, рядом с одним из самых известных памятников природы Армении."/><where>id = 12</where></update>
+        <update tableName="cities"><column name="name_ru" value="Мартуни"/><column name="description_ru" value="Город на южном берегу озера Севан."/><where>id = 13</where></update>
+        <update tableName="cities"><column name="name_ru" value="Варденис"/><column name="description_ru" value="Город на юго-востоке Гегаркуника, окруженный горами."/><where>id = 14</where></update>
+        <update tableName="cities"><column name="name_ru" value="Раздан"/><column name="description_ru" value="Административный центр Котайкской области."/><where>id = 15</where></update>
+        <update tableName="cities"><column name="name_ru" value="Абовян"/><column name="description_ru" value="Большой город к северо-востоку от Еревана."/><where>id = 16</where></update>
+        <update tableName="cities"><column name="name_ru" value="Цахкадзор"/><column name="description_ru" value="Известный горный курорт: катание на лыжах, леса и монастыри."/><where>id = 17</where></update>
+        <update tableName="cities"><column name="name_ru" value="Чаренцаван"/><column name="description_ru" value="Город, окруженный горными ландшафтами и речными ущельями."/><where>id = 18</where></update>
+        <update tableName="cities"><column name="name_ru" value="Ванадзор"/><column name="description_ru" value="Крупнейший город Лорийской области, окруженный горами и лесами."/><where>id = 19</where></update>
+        <update tableName="cities"><column name="name_ru" value="Алаверди"/><column name="description_ru" value="Город в живописном ущелье Дебед."/><where>id = 20</where></update>
+        <update tableName="cities"><column name="name_ru" value="Степанаван"/><column name="description_ru" value="Зеленый горный город, известный лесами и дендропарком."/><where>id = 21</where></update>
+        <update tableName="cities"><column name="name_ru" value="Спитак"/><column name="description_ru" value="Город на севере Армении, окруженный горными пейзажами."/><where>id = 22</where></update>
+        <update tableName="cities"><column name="name_ru" value="Гюмри"/><column name="description_ru" value="Второй по величине город Армении славится архитектурой, искусством и культурным наследием."/><where>id = 23</where></update>
+        <update tableName="cities"><column name="name_ru" value="Артик"/><column name="description_ru" value="Исторический город, известный церквями и архитектурой из вулканического камня."/><where>id = 24</where></update>
+        <update tableName="cities"><column name="name_ru" value="Маралик"/><column name="description_ru" value="Город в южной части области Ширак."/><where>id = 25</where></update>
+        <update tableName="cities"><column name="name_ru" value="Капан"/><column name="description_ru" value="Крупнейший город Сюникской области, окруженный горами."/><where>id = 26</where></update>
+        <update tableName="cities"><column name="name_ru" value="Горис"/><column name="description_ru" value="Исторический город, известный необычными скальными образованиями и близлежащими достопримечательностями."/><where>id = 27</where></update>
+        <update tableName="cities"><column name="name_ru" value="Сисиан"/><column name="description_ru" value="Город, окруженный горами и важными археологическими памятниками."/><where>id = 28</where></update>
+        <update tableName="cities"><column name="name_ru" value="Мегри"/><column name="description_ru" value="Самый южный город Армении, известный теплым климатом и исторической архитектурой."/><where>id = 29</where></update>
+        <update tableName="cities"><column name="name_ru" value="Ехегнадзор"/><column name="description_ru" value="Административный центр области Вайоц Дзор."/><where>id = 30</where></update>
+        <update tableName="cities"><column name="name_ru" value="Джермук"/><column name="description_ru" value="Знаменитый горный курорт, известный минеральными водами и природными ландшафтами."/><where>id = 31</where></update>
+        <update tableName="cities"><column name="name_ru" value="Вайк"/><column name="description_ru" value="Горный городок, окруженный пейзажами Вайоц Дзора."/><where>id = 32</where></update>
+        <update tableName="cities"><column name="name_ru" value="Иджеван"/><column name="description_ru" value="Административный центр Тавушской области, окруженный лесами и горами."/><where>id = 33</where></update>
+        <update tableName="cities"><column name="name_ru" value="Дилижан"/><column name="description_ru" value="Знаменитый горный курорт, окруженный лесами."/><where>id = 34</where></update>
+        <update tableName="cities"><column name="name_ru" value="Берд"/><column name="description_ru" value="Город, окруженный горами и лесами Тавуша."/><where>id = 35</where></update>
+        <update tableName="cities"><column name="name_ru" value="Ноемберян"/><column name="description_ru" value="Город на севере Тавуша, рядом с лесами и горами."/><where>id = 36</where></update>
+        <update tableName="cities"><column name="description_en" value="The administrative center of Gegharkunik region."/><where>id = 11</where></update>
+        <update tableName="cities"><column name="description_en" value="The administrative center of Kotayk region."/><where>id = 15</where></update>
+        <update tableName="cities"><column name="description_en" value="A city in the southern part of Shirak region."/><where>id = 25</where></update>
+        <update tableName="cities"><column name="description_en" value="The administrative center of Vayots Dzor region."/><where>id = 30</where></update>
+        <update tableName="cities"><column name="description_en" value="The administrative center of Tavush region, surrounded by forests and mountains."/><where>id = 33</where></update>
+
+        <update tableName="places"><column name="name_en" value="Republic Square"/><column name="name_ru" value="Площадь Республики"/><where>id = 1</where></update>
+        <update tableName="places"><column name="name_en" value="Cascade Complex"/><column name="name_ru" value="Комплекс «Каскад»"/><where>id = 2</where></update>
+        <update tableName="places"><column name="name_en" value="Matenadaran"/><column name="name_ru" value="Матенадаран"/><where>id = 3</where></update>
+        <update tableName="places"><column name="name_en" value="Tsitsernakaberd Memorial Complex"/><column name="name_ru" value="Мемориальный комплекс Цицернакаберд"/><where>id = 4</where></update>
+        <update tableName="places"><column name="name_en" value="Erebuni Museum"/><column name="name_ru" value="Музей Эребуни"/><where>id = 5</where></update>
+        <update tableName="places"><column name="name_en" value="Karmravor Church"/><column name="name_ru" value="Церковь Кармравор"/><where>id = 6</where></update>
+        <update tableName="places"><column name="name_en" value="Kasagh Gorge"/><column name="name_ru" value="Касахское ущелье"/><where>id = 7</where></update>
+        <update tableName="places"><column name="name_en" value="Saghmosavank Monastery"/><column name="name_ru" value="Монастырь Сагмосаванк"/><where>id = 8</where></update>
+        <update tableName="places"><column name="name_en" value="Hovhannavank Monastery"/><column name="name_ru" value="Монастырь Ованнаванк"/><where>id = 9</where></update>
+        <update tableName="places"><column name="name_en" value="Aparan Reservoir"/><column name="name_ru" value="Апаранское водохранилище"/><where>id = 10</where></update>
+        <update tableName="places"><column name="name_en" value="Kasagh Basilica"/><column name="name_ru" value="Базилика Касаха"/><where>id = 11</where></update>
+        <update tableName="places"><column name="name_en" value="Talin Cathedral"/><column name="name_ru" value="Талинский собор"/><where>id = 12</where></update>
+        <update tableName="places"><column name="name_en" value="Aruchavank"/><column name="name_ru" value="Аручаванк"/><where>id = 13</where></update>
+        <update tableName="places"><column name="name_en" value="Dvin Archaeological Site"/><column name="name_ru" value="Археологический памятник Двин"/><where>id = 14</where></update>
+        <update tableName="places"><column name="name_en" value="Khor Virap"/><column name="name_ru" value="Хор Вирап"/><where>id = 15</where></update>
+        <update tableName="places"><column name="name_en" value="Ararat Plain"/><column name="name_ru" value="Араратская равнина"/><where>id = 16</where></update>
+        <update tableName="places"><column name="name_en" value="Urts Mountains"/><column name="name_ru" value="Урцские горы"/><where>id = 17</where></update>
+        <update tableName="places"><column name="name_en" value="Etchmiadzin Cathedral"/><column name="name_ru" value="Эчмиадзинский кафедральный собор"/><where>id = 18</where></update>
+        <update tableName="places"><column name="name_en" value="Saint Gayane Church"/><column name="name_ru" value="Церковь Святой Гаяне"/><where>id = 19</where></update>
+        <update tableName="places"><column name="name_en" value="Saint Hripsime Church"/><column name="name_ru" value="Церковь Святой Рипсиме"/><where>id = 20</where></update>
+        <update tableName="places"><column name="name_en" value="Zvartnots Cathedral"/><column name="name_ru" value="Собор Звартноц"/><where>id = 21</where></update>
+        <update tableName="places"><column name="name_en" value="Historic Sites of Armavir"/><column name="name_ru" value="Исторические места Армавира"/><where>id = 22</where></update>
+        <update tableName="places"><column name="name_en" value="Metsamor Historical and Archaeological Museum"/><column name="name_ru" value="Историко-археологический музей Мецамора"/><where>id = 23</where></update>
+        <update tableName="places"><column name="name_en" value="Gavar Historical Museum"/><column name="name_ru" value="Исторический музей Гавара"/><where>id = 24</where></update>
+        <update tableName="places"><column name="name_en" value="Lake Sevan"/><column name="name_ru" value="Озеро Севан"/><where>id = 25</where></update>
+        <update tableName="places"><column name="name_en" value="Sevanavank Monastery"/><column name="name_ru" value="Монастырь Севанаванк"/><where>id = 26</where></update>
+        <update tableName="places"><column name="name_en" value="Sevan Peninsula"/><column name="name_ru" value="Севанский полуостров"/><where>id = 27</where></update>
+        <update tableName="places"><column name="name_en" value="Southern Shore of Lake Sevan"/><column name="name_ru" value="Южный берег озера Севан"/><where>id = 28</where></update>
+        <update tableName="places"><column name="name_en" value="Vardenyats Pass"/><column name="name_ru" value="Варденяцкий перевал"/><where>id = 29</where></update>
+        <update tableName="places"><column name="name_en" value="Hrazdan Gorge"/><column name="name_ru" value="Разданское ущелье"/><where>id = 30</where></update>
+        <update tableName="places"><column name="name_en" value="Akhtala Reservoir"/><column name="name_ru" value="Ахтальское водохранилище"/><where>id = 31</where></update>
+        <update tableName="places"><column name="name_en" value="Abovyan Cultural Center"/><column name="name_ru" value="Культурный центр Абовяна"/><where>id = 32</where></update>
+        <update tableName="places"><column name="name_en" value="Kecharis Monastery"/><column name="name_ru" value="Монастырь Кечарис"/><where>id = 33</where></update>
+        <update tableName="places"><column name="name_en" value="Tsaghkadzor Mountain Park"/><column name="name_ru" value="Горный парк Цахкадзора"/><where>id = 34</where></update>
+        <update tableName="places"><column name="name_en" value="Tsaghkadzor Resort"/><column name="name_ru" value="Курорт Цахкадзор"/><where>id = 35</where></update>
+        <update tableName="places"><column name="name_en" value="Hrazdan Gorge"/><column name="name_ru" value="Разданское ущелье"/><where>id = 36</where></update>
+        <update tableName="places"><column name="name_en" value="Vanadzor Central Park"/><column name="name_ru" value="Центральный парк Ванадзора"/><where>id = 37</where></update>
+        <update tableName="places"><column name="name_en" value="Vanadzor Museum"/><column name="name_ru" value="Музей Ванадзора"/><where>id = 38</where></update>
+        <update tableName="places"><column name="name_en" value="Sanahin Monastery"/><column name="name_ru" value="Монастырь Санаин"/><where>id = 39</where></update>
+        <update tableName="places"><column name="name_en" value="Haghpat Monastery"/><column name="name_ru" value="Монастырь Ахпат"/><where>id = 40</where></update>
+        <update tableName="places"><column name="name_en" value="Debed Gorge"/><column name="name_ru" value="Ущелье Дебед"/><where>id = 41</where></update>
+        <update tableName="places"><column name="name_en" value="Stepanavan Dendropark"/><column name="name_ru" value="Степанаванский дендропарк"/><where>id = 42</where></update>
+        <update tableName="places"><column name="name_en" value="Lori Fortress"/><column name="name_ru" value="Крепость Лори"/><where>id = 43</where></update>
+        <update tableName="places"><column name="name_en" value="Spitak Natural Landscapes"/><column name="name_ru" value="Природные ландшафты Спитака"/><where>id = 44</where></update>
+        <update tableName="places"><column name="name_en" value="Kumayri Historic District"/><column name="name_ru" value="Исторический квартал Кумайри"/><where>id = 45</where></update>
+        <update tableName="places"><column name="name_en" value="Black Fortress"/><column name="name_ru" value="Черная крепость"/><where>id = 46</where></update>
+        <update tableName="places"><column name="name_en" value="Mother Armenia Monument"/><column name="name_ru" value="Монумент «Мать-Армения»"/><where>id = 47</where></update>
+        <update tableName="places"><column name="name_en" value="Aslamazyan Sisters Gallery"/><column name="name_ru" value="Галерея сестер Асламазян"/><where>id = 48</where></update>
+        <update tableName="places"><column name="name_en" value="Yot Verk Church"/><column name="name_ru" value="Церковь Йот Верки"/><where>id = 49</where></update>
+        <update tableName="places"><column name="name_en" value="Harichavank Monastery"/><column name="name_ru" value="Монастырь Аричаванк"/><where>id = 50</where></update>
+        <update tableName="places"><column name="name_en" value="Maralik Church"/><column name="name_ru" value="Церковь Маралика"/><where>id = 51</where></update>
+        <update tableName="places"><column name="name_en" value="Vahanavank Monastery"/><column name="name_ru" value="Монастырь Ваанаванк"/><where>id = 52</where></update>
+        <update tableName="places"><column name="name_en" value="Halidzor Fortress"/><column name="name_ru" value="Крепость Алидзор"/><where>id = 53</where></update>
+        <update tableName="places"><column name="name_en" value="Mount Khustup"/><column name="name_ru" value="Гора Хуступ"/><where>id = 54</where></update>
+        <update tableName="places"><column name="name_en" value="Old Goris"/><column name="name_ru" value="Старый Горис"/><where>id = 55</where></update>
+        <update tableName="places"><column name="name_en" value="Khndzoresk"/><column name="name_ru" value="Хндзореск"/><where>id = 56</where></update>
+        <update tableName="places"><column name="name_en" value="Tatev Monastery"/><column name="name_ru" value="Монастырь Татев"/><where>id = 57</where></update>
+        <update tableName="places"><column name="name_en" value="Wings of Tatev"/><column name="name_ru" value="Крылья Татева"/><where>id = 58</where></update>
+        <update tableName="places"><column name="name_en" value="Karahunj"/><column name="name_ru" value="Караундж"/><where>id = 59</where></update>
+        <update tableName="places"><column name="name_en" value="Shaki Waterfall"/><column name="name_ru" value="Водопад Шаки"/><where>id = 60</where></update>
+        <update tableName="places"><column name="name_en" value="Meghri Fortress"/><column name="name_ru" value="Крепость Мегри"/><where>id = 61</where></update>
+        <update tableName="places"><column name="name_en" value="Noravank Monastery"/><column name="name_ru" value="Монастырь Нораванк"/><where>id = 62</where></update>
+        <update tableName="places"><column name="name_en" value="Areni Cave"/><column name="name_ru" value="Пещера Арени"/><where>id = 63</where></update>
+        <update tableName="places"><column name="name_en" value="Jermuk Waterfall"/><column name="name_ru" value="Водопад Джермук"/><where>id = 64</where></update>
+        <update tableName="places"><column name="name_en" value="Mineral Water Gallery"/><column name="name_ru" value="Галерея минеральных вод"/><where>id = 65</where></update>
+        <update tableName="places"><column name="name_en" value="Vayots Dzor Mountains"/><column name="name_ru" value="Горы Вайоц Дзора"/><where>id = 66</where></update>
+        <update tableName="places"><column name="name_en" value="Ijevan Dendropark"/><column name="name_ru" value="Иджеванский дендропарк"/><where>id = 67</where></update>
+        <update tableName="places"><column name="name_en" value="Lastiver"/><column name="name_ru" value="Ластивер"/><where>id = 68</where></update>
+        <update tableName="places"><column name="name_en" value="Old Dilijan"/><column name="name_ru" value="Старый Дилижан"/><where>id = 69</where></update>
+        <update tableName="places"><column name="name_en" value="Parz Lake"/><column name="name_ru" value="Озеро Парз"/><where>id = 70</where></update>
+        <update tableName="places"><column name="name_en" value="Haghartsin Monastery"/><column name="name_ru" value="Монастырь Агарцин"/><where>id = 71</where></update>
+        <update tableName="places"><column name="name_en" value="Tavush Fortress"/><column name="name_ru" value="Крепость Тавуш"/><where>id = 72</where></update>
+        <update tableName="places"><column name="name_en" value="Tavush Forests"/><column name="name_ru" value="Леса Тавуша"/><where>id = 73</where></update>
+
+        <update tableName="places"><column name="description_ru" value="Центральная площадь Еревана, окруженная важными правительственными и культурными зданиями."/><where>id = 1</where></update>
+        <update tableName="places"><column name="description_ru" value="Мемориальная лестница и художественный комплекс, откуда открывается панорамный вид на Ереван."/><where>id = 2</where></update>
+        <update tableName="places"><column name="description_ru" value="Всемирно известный центр сохранения древних армянских рукописей."/><where>id = 3</where></update>
+        <update tableName="places"><column name="description_ru" value="Мемориал, посвященный памяти жертв Геноцида армян."/><where>id = 4</where></update>
+        <update tableName="places"><column name="description_ru" value="Музей и археологический объект, связанный с древним городом Эребуни."/><where>id = 5</where></update>
+        <update tableName="places"><column name="description_ru" value="Небольшая и прекрасно сохранившаяся средневековая армянская церковь."/><where>id = 6</where></update>
+        <update tableName="places"><column name="description_ru" value="Природное ущелье, проходящее через Аштарак."/><where>id = 7</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековый монастырь, расположенный над ущельем реки Касах."/><where>id = 8</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторический монастырь, расположенный над Касахским ущельем."/><where>id = 9</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописное водохранилище, окруженное горами."/><where>id = 10</where></update>
+        <update tableName="places"><column name="description_ru" value="Важная раннесредневековая армянская церковь."/><where>id = 11</where></update>
+        <update tableName="places"><column name="description_ru" value="Величественный армянский собор VII века."/><where>id = 12</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая армянская церковь возле села Аруч."/><where>id = 13</where></update>
+        <update tableName="places"><column name="description_ru" value="Археологические остатки древней армянской столицы Двина."/><where>id = 14</where></update>
+        <update tableName="places"><column name="description_ru" value="Знаменитый монастырь с великолепным видом на гору Арарат."/><where>id = 15</where></update>
+        <update tableName="places"><column name="description_ru" value="Пейзаж, откуда открывается великолепный вид на гору Арарат."/><where>id = 16</where></update>
+        <update tableName="places"><column name="description_ru" value="Горные пейзажи возле Веди."/><where>id = 17</where></update>
+        <update tableName="places"><column name="description_ru" value="Духовный центр Армянской Апостольской Церкви."/><where>id = 18</where></update>
+        <update tableName="places"><column name="description_ru" value="Армянская церковь VII века возле Эчмиадзинского собора."/><where>id = 19</where></update>
+        <update tableName="places"><column name="description_ru" value="Одна из важнейших церквей раннего средневековья в Армении."/><where>id = 20</where></update>
+        <update tableName="places"><column name="description_ru" value="Руины великолепного армянского собора VII века."/><where>id = 21</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторические и археологические памятники в окрестностях Армавира."/><where>id = 22</where></update>
+        <update tableName="places"><column name="description_ru" value="Музей, посвященный древнему археологическому памятнику Мецамор."/><where>id = 23</where></update>
+        <update tableName="places"><column name="description_ru" value="Музей, представляющий историю и культуру региона."/><where>id = 24</where></update>
+        <update tableName="places"><column name="description_ru" value="Самое большое озеро Армении и одно из крупнейших высокогорных пресноводных озер в мире."/><where>id = 25</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторический монастырь на полуострове Севан."/><where>id = 26</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописный полуостров с прекрасным видом на озеро Севан."/><where>id = 27</where></update>
+        <update tableName="places"><column name="description_ru" value="Красивые пейзажи и виды южного берега озера Севан."/><where>id = 28</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописный горный перевал, соединяющий Гегаркуник и Вайоц Дзор."/><where>id = 29</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописное ущелье, окруженное горами и лесами."/><where>id = 30</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописный водоем в окружении природных ландшафтов."/><where>id = 31</where></update>
+        <update tableName="places"><column name="description_ru" value="Культурное место в городе Абовян."/><where>id = 32</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековый монастырский комплекс в центре Цахкадзора."/><where>id = 33</where></update>
+        <update tableName="places"><column name="description_ru" value="Горный парк, откуда открывается панорамный вид на окрестности."/><where>id = 34</where></update>
+        <update tableName="places"><column name="description_ru" value="Популярное горное направление для зимнего и летнего туризма."/><where>id = 35</where></update>
+        <update tableName="places"><column name="description_ru" value="Природное ущелье с красивыми пейзажами недалеко от города."/><where>id = 36</where></update>
+        <update tableName="places"><column name="description_ru" value="Знаменитая зона отдыха в центре Ванадзора."/><where>id = 37</where></update>
+        <update tableName="places"><column name="description_ru" value="Музей, представляющий историю и культуру Лори."/><where>id = 38</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековый монастырский комплекс, включенный в список Всемирного наследия ЮНЕСКО."/><where>id = 39</where></update>
+        <update tableName="places"><column name="description_ru" value="Объект Всемирного наследия ЮНЕСКО над ущельем Дебед."/><where>id = 40</where></update>
+        <update tableName="places"><column name="description_ru" value="Один из самых впечатляющих природных ландшафтов Северной Армении."/><where>id = 41</where></update>
+        <update tableName="places"><column name="description_ru" value="Знаменитый ботанический сад с множеством деревьев и растений."/><where>id = 42</where></update>
+        <update tableName="places"><column name="description_ru" value="Руины важной средневековой армянской крепости."/><where>id = 43</where></update>
+        <update tableName="places"><column name="description_ru" value="Горные пейзажи вокруг города."/><where>id = 44</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторические улицы и здания, представляющие архитектурное наследие Гюмри."/><where>id = 45</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая военная крепость в Гюмри."/><where>id = 46</where></update>
+        <update tableName="places"><column name="description_ru" value="Памятник на возвышенности над Гюмри."/><where>id = 47</where></update>
+        <update tableName="places"><column name="description_ru" value="Художественная галерея, посвященная работам сестер Асламазян."/><where>id = 48</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая церковь в центре Гюмри."/><where>id = 49</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторический армянский монастырь недалеко от Артика."/><where>id = 50</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая армянская церковь в области."/><where>id = 51</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековый монастырь недалеко от Капана."/><where>id = 52</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая крепость высоко в окружающих горах."/><where>id = 53</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая гора на юге области Сюник."/><where>id = 54</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая часть Гориса, окруженная характерными скальными образованиями."/><where>id = 55</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческое пещерное поселение, окруженное впечатляющими скальными образованиями."/><where>id = 56</where></update>
+        <update tableName="places"><column name="description_ru" value="Один из самых известных средневековых монастырей Армении."/><where>id = 57</where></update>
+        <update tableName="places"><column name="description_ru" value="Знаменитая воздушная канатная дорога, соединяющая Алидзор с Татевом."/><where>id = 58</where></update>
+        <update tableName="places"><column name="description_ru" value="Древний археологический памятник, который часто называют армянским Стоунхенджем."/><where>id = 59</where></update>
+        <update tableName="places"><column name="description_ru" value="Красивый водопад недалеко от Сисиана."/><where>id = 60</where></update>
+        <update tableName="places"><column name="description_ru" value="Историческая крепость высоко над городом и окружающими горами."/><where>id = 61</where></update>
+        <update tableName="places"><column name="description_ru" value="Великолепный средневековый монастырь, окруженный красными скалами."/><where>id = 62</where></update>
+        <update tableName="places"><column name="description_ru" value="Важная археологическая пещера, известная доисторическими находками."/><where>id = 63</where></update>
+        <update tableName="places"><column name="description_ru" value="Красивый водопад в курортном городе."/><where>id = 64</where></update>
+        <update tableName="places"><column name="description_ru" value="Знаменитое место, где посетители могут попробовать минеральную воду Джермука."/><where>id = 65</where></update>
+        <update tableName="places"><column name="description_ru" value="Горные пейзажи вокруг Вайка."/><where>id = 66</where></update>
+        <update tableName="places"><column name="description_ru" value="Ботанический парк с разнообразными деревьями и природными ландшафтами."/><where>id = 67</where></update>
+        <update tableName="places"><column name="description_ru" value="Живописная природная территория, известная лесами, пещерами и водопадами."/><where>id = 68</where></update>
+        <update tableName="places"><column name="description_ru" value="Исторический район с традиционной армянской архитектурой."/><where>id = 69</where></update>
+        <update tableName="places"><column name="description_ru" value="Красивое озеро, окруженное лесами Дилижана."/><where>id = 70</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековый монастырский комплекс, спрятанный в лесах Дилижана."/><where>id = 71</where></update>
+        <update tableName="places"><column name="description_ru" value="Средневековая крепость в горах недалеко от Берда."/><where>id = 72</where></update>
+        <update tableName="places"><column name="description_ru" value="Зеленые лесные пейзажи северного Тавуша."/><where>id = 73</where></update>
+        <update tableName="places"><column name="description_en" value="A natural gorge that runs through Ashtarak."/><where>id = 7</where></update>
+        <update tableName="places"><column name="description_en" value="A historic Armenian church in the region."/><where>id = 51</where></update>
+        <update tableName="places"><column name="description_en" value="A historic mountain in southern Syunik region."/><where>id = 54</where></update>
+
+        <update tableName="places"><column name="city_name_en" value="Yerevan"/><column name="city_name_ru" value="Ереван"/><column name="location_en" value="Yerevan"/><column name="location_ru" value="Ереван"/><where>id IN (1, 2, 3, 4, 5)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Ashtarak"/><column name="city_name_ru" value="Аштарак"/><column name="location_en" value="Ashtarak"/><column name="location_ru" value="Аштарак"/><where>id IN (6, 7, 8, 9)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Aparan"/><column name="city_name_ru" value="Апаран"/><column name="location_en" value="Aparan"/><column name="location_ru" value="Апаран"/><where>id IN (10, 11)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Talin"/><column name="city_name_ru" value="Талин"/><column name="location_en" value="Talin"/><column name="location_ru" value="Талин"/><where>id IN (12, 13)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Artashat"/><column name="city_name_ru" value="Арташат"/><column name="location_en" value="Artashat"/><column name="location_ru" value="Арташат"/><where>id IN (14, 15)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Masis"/><column name="city_name_ru" value="Масис"/><column name="location_en" value="Masis"/><column name="location_ru" value="Масис"/><where>id = 16</where></update>
+        <update tableName="places"><column name="city_name_en" value="Vedi"/><column name="city_name_ru" value="Веди"/><column name="location_en" value="Vedi"/><column name="location_ru" value="Веди"/><where>id = 17</where></update>
+        <update tableName="places"><column name="city_name_en" value="Vagharshapat"/><column name="city_name_ru" value="Вагаршапат"/><column name="location_en" value="Vagharshapat"/><column name="location_ru" value="Вагаршапат"/><where>id IN (18, 19, 20, 21)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Armavir"/><column name="city_name_ru" value="Армавир"/><column name="location_en" value="Armavir"/><column name="location_ru" value="Армавир"/><where>id = 22</where></update>
+        <update tableName="places"><column name="city_name_en" value="Metsamor"/><column name="city_name_ru" value="Метсамор"/><column name="location_en" value="Metsamor"/><column name="location_ru" value="Метсамор"/><where>id = 23</where></update>
+        <update tableName="places"><column name="city_name_en" value="Gavar"/><column name="city_name_ru" value="Гавар"/><column name="location_en" value="Gavar"/><column name="location_ru" value="Гавар"/><where>id = 24</where></update>
+        <update tableName="places"><column name="city_name_en" value="Sevan"/><column name="city_name_ru" value="Севан"/><column name="location_en" value="Sevan"/><column name="location_ru" value="Севан"/><where>id IN (25, 26, 27)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Martuni"/><column name="city_name_ru" value="Мартуни"/><column name="location_en" value="Martuni"/><column name="location_ru" value="Мартуни"/><where>id = 28</where></update>
+        <update tableName="places"><column name="city_name_en" value="Vardenis"/><column name="city_name_ru" value="Варденис"/><column name="location_en" value="Vardenis"/><column name="location_ru" value="Варденис"/><where>id = 29</where></update>
+        <update tableName="places"><column name="city_name_en" value="Hrazdan"/><column name="city_name_ru" value="Раздан"/><column name="location_en" value="Hrazdan"/><column name="location_ru" value="Раздан"/><where>id IN (30, 31)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Abovyan"/><column name="city_name_ru" value="Абовян"/><column name="location_en" value="Abovyan"/><column name="location_ru" value="Абовян"/><where>id = 32</where></update>
+        <update tableName="places"><column name="city_name_en" value="Tsaghkadzor"/><column name="city_name_ru" value="Цахкадзор"/><column name="location_en" value="Tsaghkadzor"/><column name="location_ru" value="Цахкадзор"/><where>id IN (33, 34, 35)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Charentsavan"/><column name="city_name_ru" value="Чаренцаван"/><column name="location_en" value="Charentsavan"/><column name="location_ru" value="Чаренцаван"/><where>id = 36</where></update>
+        <update tableName="places"><column name="city_name_en" value="Vanadzor"/><column name="city_name_ru" value="Ванадзор"/><column name="location_en" value="Vanadzor"/><column name="location_ru" value="Ванадзор"/><where>id IN (37, 38)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Alaverdi"/><column name="city_name_ru" value="Алаверди"/><column name="location_en" value="Alaverdi"/><column name="location_ru" value="Алаверди"/><where>id IN (39, 40, 41)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Stepanavan"/><column name="city_name_ru" value="Степанаван"/><column name="location_en" value="Stepanavan"/><column name="location_ru" value="Степанаван"/><where>id IN (42, 43)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Spitak"/><column name="city_name_ru" value="Спитак"/><column name="location_en" value="Spitak"/><column name="location_ru" value="Спитак"/><where>id = 44</where></update>
+        <update tableName="places"><column name="city_name_en" value="Gyumri"/><column name="city_name_ru" value="Гюмри"/><column name="location_en" value="Gyumri"/><column name="location_ru" value="Гюмри"/><where>id IN (45, 46, 47, 48, 49)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Artik"/><column name="city_name_ru" value="Артик"/><column name="location_en" value="Artik"/><column name="location_ru" value="Артик"/><where>id = 50</where></update>
+        <update tableName="places"><column name="city_name_en" value="Maralik"/><column name="city_name_ru" value="Маралик"/><column name="location_en" value="Maralik"/><column name="location_ru" value="Маралик"/><where>id = 51</where></update>
+        <update tableName="places"><column name="city_name_en" value="Kapan"/><column name="city_name_ru" value="Капан"/><column name="location_en" value="Kapan"/><column name="location_ru" value="Капан"/><where>id IN (52, 53, 54)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Goris"/><column name="city_name_ru" value="Горис"/><column name="location_en" value="Goris"/><column name="location_ru" value="Горис"/><where>id IN (55, 56, 57, 58)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Sisian"/><column name="city_name_ru" value="Сисиан"/><column name="location_en" value="Sisian"/><column name="location_ru" value="Сисиан"/><where>id IN (59, 60)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Meghri"/><column name="city_name_ru" value="Мегри"/><column name="location_en" value="Meghri"/><column name="location_ru" value="Мегри"/><where>id = 61</where></update>
+        <update tableName="places"><column name="city_name_en" value="Yeghegnadzor"/><column name="city_name_ru" value="Ехегнадзор"/><column name="location_en" value="Yeghegnadzor"/><column name="location_ru" value="Ехегнадзор"/><where>id IN (62, 63)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Jermuk"/><column name="city_name_ru" value="Джермук"/><column name="location_en" value="Jermuk"/><column name="location_ru" value="Джермук"/><where>id IN (64, 65)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Vayk"/><column name="city_name_ru" value="Вайк"/><column name="location_en" value="Vayk"/><column name="location_ru" value="Вайк"/><where>id = 66</where></update>
+        <update tableName="places"><column name="city_name_en" value="Ijevan"/><column name="city_name_ru" value="Иджеван"/><column name="location_en" value="Ijevan"/><column name="location_ru" value="Иджеван"/><where>id IN (67, 68)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Dilijan"/><column name="city_name_ru" value="Дилижан"/><column name="location_en" value="Dilijan"/><column name="location_ru" value="Дилижан"/><where>id IN (69, 70, 71)</where></update>
+        <update tableName="places"><column name="city_name_en" value="Berd"/><column name="city_name_ru" value="Берд"/><column name="location_en" value="Berd"/><column name="location_ru" value="Берд"/><where>id = 72</where></update>
+        <update tableName="places"><column name="city_name_en" value="Noyemberyan"/><column name="city_name_ru" value="Ноемберян"/><column name="location_en" value="Noyemberyan"/><column name="location_ru" value="Ноемберян"/><where>id = 73</where></update>
+
+        <update tableName="places"><column name="type_en" value="Memorial complex"/><column name="type_ru" value="Мемориальный комплекс"/><where>id IN (1, 2, 4, 14, 22, 45, 47)</where></update>
+        <update tableName="places"><column name="type_en" value="Museum"/><column name="type_ru" value="Музей"/><where>id IN (3, 5, 23, 24, 32, 38, 48, 58, 65)</where></update>
+        <update tableName="places"><column name="type_en" value="Church"/><column name="type_ru" value="Церковь"/><where>id IN (6, 11, 13, 19, 20, 49, 51)</where></update>
+        <update tableName="places"><column name="type_en" value="Gorge"/><column name="type_ru" value="Ущелье"/><where>id IN (7, 30, 36, 41)</where></update>
+        <update tableName="places"><column name="type_en" value="Monastery"/><column name="type_ru" value="Монастырь"/><where>id IN (8, 9, 15, 26, 33, 39, 40, 50, 52, 57, 62, 71)</where></update>
+        <update tableName="places"><column name="type_en" value="River"/><column name="type_ru" value="Река"/><where>id IN (10, 31, 60, 64)</where></update>
+        <update tableName="places"><column name="type_en" value="Temple"/><column name="type_ru" value="Храм"/><where>id IN (12, 18, 21)</where></update>
+        <update tableName="places"><column name="type_en" value="Mountain"/><column name="type_ru" value="Гора"/><where>id IN (16, 17, 29, 34, 35, 37, 42, 44, 54, 66, 67, 69, 73)</where></update>
+        <update tableName="places"><column name="type_en" value="Fortress"/><column name="type_ru" value="Крепость"/><where>id IN (43, 46, 53, 61, 72)</where></update>
+        <update tableName="places"><column name="type_en" value="Natural site"/><column name="type_ru" value="Природный объект"/><where>id IN (55, 56, 59, 63)</where></update>
+        <update tableName="places"><column name="type_en" value="Forest"/><column name="type_ru" value="Лес"/><where>id = 68</where></update>
+        <update tableName="places"><column name="type_en" value="Lake"/><column name="type_ru" value="Озеро"/><where>id IN (25, 28, 70)</where></update>
+    </changeSet>
+</databaseChangeLog>

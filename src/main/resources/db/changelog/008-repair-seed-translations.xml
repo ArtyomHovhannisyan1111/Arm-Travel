@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="008-add-place-location-translations" author="copilot">
+        <addColumn tableName="places">
+            <column name="city_name_en" type="VARCHAR(255)"/>
+            <column name="city_name_ru" type="VARCHAR(255)"/>
+            <column name="location_en" type="VARCHAR(255)"/>
+            <column name="location_ru" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="009-repair-seed-translations" author="copilot">
+        <sql>UPDATE regions SET name = CONVERT(CAST(CONVERT(name USING latin1) AS BINARY) USING utf8mb4), name_ru = CONVERT(CAST(CONVERT(name_ru USING latin1) AS BINARY) USING utf8mb4), biggest_city = CONVERT(CAST(CONVERT(biggest_city USING latin1) AS BINARY) USING utf8mb4), biggest_city_ru = CONVERT(CAST(CONVERT(biggest_city_ru USING latin1) AS BINARY) USING utf8mb4), description = CONVERT(CAST(CONVERT(description USING latin1) AS BINARY) USING utf8mb4), description_ru = CONVERT(CAST(CONVERT(description_ru USING latin1) AS BINARY) USING utf8mb4) WHERE id BETWEEN 1 AND 11;</sql>
+        <sql>UPDATE cities SET name = CONVERT(CAST(CONVERT(name USING latin1) AS BINARY) USING utf8mb4), name_ru = CONVERT(CAST(CONVERT(name_ru USING latin1) AS BINARY) USING utf8mb4), region = CONVERT(CAST(CONVERT(region USING latin1) AS BINARY) USING utf8mb4), region_ru = CONVERT(CAST(CONVERT(region_ru USING latin1) AS BINARY) USING utf8mb4), description = CONVERT(CAST(CONVERT(description USING latin1) AS BINARY) USING utf8mb4), description_ru = CONVERT(CAST(CONVERT(description_ru USING latin1) AS BINARY) USING utf8mb4) WHERE id BETWEEN 1 AND 36;</sql>
+        <sql>UPDATE places SET name = CONVERT(CAST(CONVERT(name USING latin1) AS BINARY) USING utf8mb4), name_ru = CONVERT(CAST(CONVERT(name_ru USING latin1) AS BINARY) USING utf8mb4), type = CONVERT(CAST(CONVERT(type USING latin1) AS BINARY) USING utf8mb4), type_ru = CONVERT(CAST(CONVERT(type_ru USING latin1) AS BINARY) USING utf8mb4), description = CONVERT(CAST(CONVERT(description USING latin1) AS BINARY) USING utf8mb4), description_ru = CONVERT(CAST(CONVERT(description_ru USING latin1) AS BINARY) USING utf8mb4), city_name = CONVERT(CAST(CONVERT(city_name USING latin1) AS BINARY) USING utf8mb4), location = CONVERT(CAST(CONVERT(location USING latin1) AS BINARY) USING utf8mb4) WHERE id BETWEEN 1 AND 73;</sql>
+        <sql>UPDATE places p JOIN cities c ON c.name = p.city_name SET p.city_name_en = c.name_en, p.city_name_ru = c.name_ru, p.location_en = c.name_en, p.location_ru = c.name_ru;</sql>
+        <update tableName="places"><column name="name_en" value="Lake Sevan"/><where>id = 25</where></update>
+        <update tableName="places"><column name="name_en" value="Sevanavank Monastery"/><where>id = 26</where></update>
+        <update tableName="places"><column name="name_en" value="Sevan Peninsula"/><where>id = 27</where></update>
+        <update tableName="places"><column name="name_en" value="Southern Shore of Lake Sevan"/><where>id = 28</where></update>
+        <update tableName="places"><column name="name_en" value="Black Fortress"/><where>id = 46</where></update>
+        <update tableName="places"><column name="name_en" value="Tatev Monastery"/><where>id = 57</where></update>
+        <update tableName="places"><column name="name_en" value="Wings of Tatev"/><where>id = 58</where></update>
+        <update tableName="places"><column name="name_en" value="Ijevan Dendropark"/><where>id = 67</where></update>
+    </changeSet>
+</databaseChangeLog>
